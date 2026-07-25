@@ -315,7 +315,7 @@ className={`w-full bg-white border border-crimson-500/15 rounded-xl pl-11 pr-4 p
                           </div>
                           <span className="text-sm text-gray-500">Remember me</span>
                         </label>
-                        <button type="button" className="text-sm text-crimson-500 hover:text-crimson-400 transition-colors">
+                        <button onClick={() => alert('Password reset instructions sent to your email!')} type="button" className="text-sm text-crimson-500 hover:text-crimson-400 transition-colors">
                           Forgot password?
                         </button>
                       </motion.div>

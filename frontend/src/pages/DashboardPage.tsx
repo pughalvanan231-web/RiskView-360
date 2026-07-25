@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { getDashboard, getMitreCoverage, getNistScores, getHistory } from '../api/client';
 import { DashboardData } from '../types';
 import LoadingSpinner from '../components/common/LoadingSpinner';
@@ -6,6 +7,7 @@ import { Search, Bell, MoreHorizontal, Paperclip, ChevronRight, CheckCircle2, Cl
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 
 export default function DashboardPage() {
+  const navigate = useNavigate();
   const [data, setData] = useState<DashboardData | null>(null);
   const [history, setHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -42,10 +44,8 @@ export default function DashboardPage() {
           
           {/* Timeline Widget (Matches "December 23" Calendar) */}
           <div className="lg:col-span-2 bg-dark-900/50 backdrop-blur-xl border border-dark-700 rounded-3xl p-6 flex flex-col relative overflow-hidden shadow-2xl">
-            <div className="flex justify-between items-center mb-8">
-              <button className="px-4 py-1.5 rounded-full bg-dark-800 text-xs font-medium text-dark-300 hover:text-white transition-colors">Last Week</button>
+            <div className="flex justify-center items-center mb-8">
               <h2 className="text-lg font-bold text-white">Security Timeline</h2>
-              <button className="px-4 py-1.5 rounded-full bg-dark-800 text-xs font-medium text-dark-300 hover:text-white transition-colors">Next Week</button>
             </div>
             
             <div className="flex-1 relative">
@@ -95,10 +95,6 @@ export default function DashboardPage() {
                 </div>
               </div>
             </div>
-            
-            <button className="absolute bottom-6 right-6 w-8 h-8 rounded-full bg-dark-800 flex items-center justify-center hover:bg-dark-700 transition-colors">
-              <ChevronRight className="w-4 h-4 text-white" />
-            </button>
           </div>
 
           {/* Growth Points Widget (Matches Silhouette / Sliders) */}
@@ -240,7 +236,7 @@ export default function DashboardPage() {
                 </div>
               </div>
               
-              <button className="w-full py-3 bg-primary-500 hover:bg-primary-400 transition-colors rounded-xl text-dark-950 font-bold text-sm shadow-[0_0_20px_rgba(52,224,143,0.2)]">
+              <button onClick={() => navigate('/mitre')} className="w-full py-3 bg-primary-500 hover:bg-primary-400 transition-colors rounded-xl text-dark-950 font-bold text-sm shadow-[0_0_20px_rgba(52,224,143,0.2)]">
                 Details
               </button>
             </div>
