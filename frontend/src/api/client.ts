@@ -26,8 +26,23 @@ export const getLabCategories = () =>
 export const getMitreCoverage = (params?: { org_id?: string }) =>
   api.get('/mitre', { params }).then(r => r.data);
 
+export const getMitreTactics = (params?: { org_id?: string }) =>
+  api.get('/mitre/tactics', { params }).then(r => r.data);
+
 export const getMitreTechniques = (params?: { tactic?: string; org_id?: string }) =>
   api.get('/mitre/techniques', { params }).then(r => r.data);
+
+export const getMitreGaps = (params?: { org_id?: string }) =>
+  api.get('/mitre/gaps', { params }).then(r => r.data);
+
+export const getMitreDepartments = (params?: { org_id?: string }) =>
+  api.get('/mitre/departments', { params }).then(r => r.data);
+
+export const getMitreHistory = (params?: { org_id?: string }) =>
+  api.get('/mitre/history', { params }).then(r => r.data);
+
+export const getMitreRecommendations = (params?: { org_id?: string }) =>
+  api.get('/mitre/recommendations', { params }).then(r => r.data);
 
 export const getNistScores = (params?: { org_id?: string }) =>
   api.get('/nist', { params }).then(r => r.data);

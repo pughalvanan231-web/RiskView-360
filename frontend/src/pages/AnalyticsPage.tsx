@@ -4,7 +4,8 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import HistoricalTrend from '../components/charts/HistoricalTrend';
 import DepartmentBar from '../components/charts/DepartmentBar';
 import CoverageGaps from '../components/charts/CoverageGaps';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, PieChart, Pie } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import Highcharts3DPie from '../components/charts/Highcharts3DPie';
 import { BarChart3, TrendingUp, Shield, Target } from 'lucide-react';
 
 export default function AnalyticsPage() {
@@ -18,9 +19,9 @@ export default function AnalyticsPage() {
   if (loading) return <LoadingSpinner />;
   if (!data) return <div className="text-white text-center py-20">No analytics data</div>;
 
-  const skillColors = ['#22c55e', '#3b82f6', '#f59e0b', '#ef4444'];
+  const skillColors = ['var(--color-green-500)', 'var(--color-primary-400)', 'var(--color-yellow-500)', 'var(--color-red-500)'];
   const skillDist = Object.entries(data.skill_distribution || {}).map(([key, value]) => ({
-    name: key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), value: value as number,
+    name: key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), y: value as number,
   }));
 
   return (
@@ -63,14 +64,9 @@ export default function AnalyticsPage() {
         </div>
         <div className="bg-dark-900 border border-dark-700 rounded-xl p-5">
           <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Skill Distribution</h3>
-          <ResponsiveContainer width="100%" height={250}>
-            <PieChart>
-              <Pie data={skillDist} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={({ name, value }) => `${name}: ${value}`}>
-                {skillDist.map((_, i) => <Cell key={i} fill={skillColors[i % skillColors.length]} />)}
-              </Pie>
-              <Tooltip contentStyle={{ backgroundColor: '#1a1a2e', border: '1px solid #334155', borderRadius: '8px', color: '#fff' }} />
-            </PieChart>
-          </ResponsiveContainer>
+          <div className="h-[250px] w-full">
+            <Highcharts3DPie data={skillDist} colors={skillColors.map(c => c.replace('var(--color-green-500)', '#34e08f').replace('var(--color-primary-400)', '#5df0a6').replace('var(--color-yellow-500)', '#f59e0b').replace('var(--color-red-500)', '#ef4444'))} />
+          </div>
           <div className="flex flex-wrap justify-center gap-3 mt-2">
             {skillDist.map((s, i) => (
               <span key={i} className="flex items-center gap-1.5 text-xs text-gray-400">

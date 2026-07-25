@@ -4,7 +4,7 @@ interface DepartmentBarProps {
   departments: { department: string; average_score: number; completion_rate: number; user_count: number }[];
 }
 
-const barColors = ['#6366f1', '#818cf8', '#a5b4fc', '#c7d2fe', '#e0e7ff'];
+const barColors = ['var(--color-primary-500)', 'var(--color-primary-400)', 'var(--text-dark-400)', 'var(--color-border)', 'var(--bg-dark-800)'];
 
 export default function DepartmentBar({ departments }: DepartmentBarProps) {
   const data = departments.map(d => ({
@@ -18,15 +18,15 @@ export default function DepartmentBar({ departments }: DepartmentBarProps) {
       <h3 className="text-sm font-medium text-dark-400 mb-4">Department Comparison</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data} layout="vertical" margin={{ left: 20 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" horizontal={false} />
-          <XAxis type="number" domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 11 }} />
-          <YAxis type="category" dataKey="department" tick={{ fill: '#94a3b8', fontSize: 12 }} width={90} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--bg-dark-900)" horizontal={false} />
+          <XAxis type="number" domain={[0, 100]} tick={{ fill: 'var(--text-dark-400)', fontSize: 11 }} />
+          <YAxis type="category" dataKey="department" tick={{ fill: 'var(--text-dark-400)', fontSize: 12 }} width={90} />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#1e293b',
-              border: '1px solid #334155',
+              backgroundColor: 'var(--bg-dark-900)',
+              border: '1px solid var(--bg-dark-800)',
               borderRadius: '8px',
-              color: '#e2e8f0',
+              color: 'var(--color-page-text)',
             }}
           />
           <Bar dataKey="score" radius={[0, 4, 4, 0]} barSize={24}>

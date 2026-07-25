@@ -13,8 +13,8 @@ export default function NISTPage() {
     const fetchData = async () => {
       try {
         const res = await getNistScores();
-        setFunctions(res.data.functions);
-        setOverall(res.data.overall);
+        setFunctions(res.functions);
+        setOverall(res.overall);
       } catch (err) {
         console.error(err);
       } finally {

@@ -7,11 +7,11 @@ interface AttackHeatmapProps {
 }
 
 const tacticColors = (coverage: number) => {
-  if (coverage >= 80) return '#22c55e';
-  if (coverage >= 60) return '#84cc16';
-  if (coverage >= 40) return '#f59e0b';
-  if (coverage >= 20) return '#f97316';
-  return '#ef4444';
+  if (coverage >= 80) return 'var(--color-green-500)';
+  if (coverage >= 60) return 'var(--color-green-500)';
+  if (coverage >= 40) return 'var(--color-yellow-500)';
+  if (coverage >= 20) return 'var(--color-yellow-500)';
+  return 'var(--color-red-500)';
 };
 
 export default function AttackHeatmap({ tactics }: AttackHeatmapProps) {
@@ -52,7 +52,7 @@ export default function AttackHeatmap({ tactics }: AttackHeatmapProps) {
       .selectAll('text')
       .attr('transform', 'rotate(-40)')
       .style('text-anchor', 'end')
-      .style('fill', '#94a3b8')
+      .style('fill', 'var(--text-dark-400)')
       .style('font-size', '10px');
 
     g.selectAll('.domain').remove();
@@ -73,7 +73,7 @@ export default function AttackHeatmap({ tactics }: AttackHeatmapProps) {
       .attr('fill', d => tacticColors(d.coverage_pct))
       .attr('opacity', 0.9)
       .on('mouseover', function () {
-        d3.select(this).attr('opacity', 1).attr('stroke', '#fff').attr('stroke-width', 2);
+        d3.select(this).attr('opacity', 1).attr('stroke', 'var(--color-page-text)').attr('stroke-width', 2);
       })
       .on('mouseout', function () {
         d3.select(this).attr('opacity', 0.9).attr('stroke', 'none');
@@ -83,7 +83,7 @@ export default function AttackHeatmap({ tactics }: AttackHeatmapProps) {
       .attr('x', d => (x(d.shortname) || 0) + x.bandwidth() / 2)
       .attr('y', d => y(d.coverage_pct) - 8)
       .attr('text-anchor', 'middle')
-      .style('fill', '#e2e8f0')
+      .style('fill', 'var(--color-page-text)')
       .style('font-size', '11px')
       .style('font-weight', '600')
       .text(d => `${d.coverage_pct}%`);

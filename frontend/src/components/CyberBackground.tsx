@@ -42,10 +42,10 @@ interface HudElement {
 }
 
 const COLORS = {
-  crimson: '#8B0000',
-  ruby: '#E10600',
-  neonRed: '#FF0000',
-  darkRed: '#4A0000',
+  crimson: 'var(--color-crimson-700)',
+  ruby: 'var(--color-crimson-500)',
+  neonRed: 'var(--color-red-500)',
+  darkRed: 'var(--color-red-500)',
   white: 'rgba(255,255,255,0.8)',
   softWhite: 'rgba(255,255,255,0.1)',
 };

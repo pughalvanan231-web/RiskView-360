@@ -73,12 +73,12 @@ export default function SettingsPage() {
       </div>
 
       <div className="bg-dark-900 border border-dark-700 rounded-xl p-6">
-        <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">API Endpoints</h3>
+        <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">API Endpoints</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
           {['GET /api/dashboard', 'GET /api/users', 'GET /api/users/{id}', 'GET /api/departments', 'GET /api/labs', 'GET /api/mitre', 'GET /api/mitre/techniques', 'GET /api/nist', 'GET /api/posture', 'GET /api/history', 'GET /api/analytics', 'GET /api/forecast', 'GET /api/alerts', 'GET /api/ai-advisor', 'GET /api/training-plans', 'GET /api/coverage-gaps', 'GET /api/recommendations', 'GET /api/riskview360/posture-export', 'GET /api/riskview360/posture-export/json', 'GET /api/riskview360/posture-export/pdf', 'GET /api/riskview360/posture-export/csv', 'POST /api/generate/data', 'POST /api/generate/users', 'POST /api/generate/labs'].map(ep => (
             <div key={ep} className="flex items-center gap-2 py-1.5">
               <span className={`px-1.5 py-0.5 rounded text-xs font-bold ${ep.startsWith('POST') ? 'bg-green-500/20 text-green-400' : 'bg-blue-500/20 text-blue-400'}`}>{ep.split(' ')[0]}</span>
-              <span className="text-gray-300 font-mono text-xs">{ep.split(' ')[1]}</span>
+              <span className="text-white font-mono text-xs">{ep.split(' ')[1]}</span>
             </div>
           ))}
         </div>

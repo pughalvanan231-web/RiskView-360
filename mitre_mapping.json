@@ -1,0 +1,402 @@
+[
+  {
+    "lab_id": "1eaee926-3dac-4d6a-85bc-97122d0247d8",
+    "lab_title": "Tactical Privilege Escalation Analysis 1",
+    "tactic": "Persistence",
+    "tactic_id": "TA0003",
+    "technique": "Startup Items",
+    "technique_id": "T1037.005"
+  },
+  {
+    "lab_id": "f478669a-ac0b-4bb5-8141-f5ddddd7116e",
+    "lab_title": "Strategic Incident Response Auditing 2",
+    "tactic": "Credential Access",
+    "tactic_id": "TA0006",
+    "technique": "Hybrid Identity",
+    "technique_id": "T1556.007"
+  },
+  {
+    "lab_id": "273bc6e7-9bed-4103-8cb0-ed6460e6350f",
+    "lab_title": "Essential Malware Analysis Engineering 3",
+    "tactic": "Persistence",
+    "tactic_id": "TA0003",
+    "technique": "Container Orchestration Job",
+    "technique_id": "T1053.007"
+  },
+  {
+    "lab_id": "913cea15-7d06-49ca-a3d6-1364f63e3590",
+    "lab_title": "Advanced Malware Analysis Engineering 4",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Startup Items",
+    "technique_id": "T1037.005"
+  },
+  {
+    "lab_id": "c276e378-1df8-49b6-bc31-7979a25d4750",
+    "lab_title": "Tactical Cryptography Forensics 5",
+    "tactic": "Persistence",
+    "tactic_id": "TA0003",
+    "technique": "LC_LOAD_DYLIB Addition",
+    "technique_id": "T1546.006"
+  },
+  {
+    "lab_id": "2d09ebe4-3b1f-4e09-ba3c-dc04728f1639",
+    "lab_title": "Core Cryptography Defense 6",
+    "tactic": "Impact",
+    "tactic_id": "TA0040",
+    "technique": "Account Access Removal",
+    "technique_id": "T1531"
+  },
+  {
+    "lab_id": "823abf5d-3dcf-49d0-b695-fe42201b7f1b",
+    "lab_title": "Advanced Privilege Escalation Reconnaissance 7",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Process Hollowing",
+    "technique_id": "T1055.012"
+  },
+  {
+    "lab_id": "5258a607-9d4f-448a-bacd-6525b91612c3",
+    "lab_title": "Strategic IoT Firmware Analysis Reconnaissance 8",
+    "tactic": "Reconnaissance",
+    "tactic_id": "TA0043",
+    "technique": "Phishing for Information",
+    "technique_id": "T1598"
+  },
+  {
+    "lab_id": "2285d251-d45c-4674-8385-16e8e5e8eb64",
+    "lab_title": "Strategic Cloud Security Exploitation 9",
+    "tactic": "Persistence",
+    "tactic_id": "TA0003",
+    "technique": "Cloud Application Integration",
+    "technique_id": "T1671"
+  },
+  {
+    "lab_id": "03372960-5ad8-48bb-b170-34bb4ba6ad5c",
+    "lab_title": "Hands-on Active Directory Exploitation Reconnaissance 10",
+    "tactic": "Resource Development",
+    "tactic_id": "TA0042",
+    "technique": "Social Media Accounts",
+    "technique_id": "T1585.001"
+  },
+  {
+    "lab_id": "c2469b6d-ece0-4c6d-bc69-61cc278c4a51",
+    "lab_title": "Core Cloud Security Reconnaissance 11",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "Email Hiding Rules",
+    "technique_id": "T1564.008"
+  },
+  {
+    "lab_id": "c1c39c1b-e1b6-4b11-ad9b-743ea67c8c7f",
+    "lab_title": "Strategic Malware Analysis Reconnaissance 12",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Re-opened Applications",
+    "technique_id": "T1547.007"
+  },
+  {
+    "lab_id": "70e8c791-c712-49b8-8e5e-48b534ea36dd",
+    "lab_title": "Introductory Privilege Escalation Reconnaissance 13",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Netsh Helper DLL",
+    "technique_id": "T1546.007"
+  },
+  {
+    "lab_id": "d4b99afb-412a-429f-afd4-90142d6db414",
+    "lab_title": "Essential Web Application Security Auditing 14",
+    "tactic": "Exfiltration",
+    "tactic_id": "TA0010",
+    "technique": "Exfiltration Over Alternative Protocol",
+    "technique_id": "T1048"
+  },
+  {
+    "lab_id": "7dfa54e5-483f-4add-a21c-ed11507d2c2f",
+    "lab_title": "Core Privilege Escalation Auditing 15",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Cron",
+    "technique_id": "T1053.003"
+  },
+  {
+    "lab_id": "efe81266-1183-4926-9d92-21bb1b35ebf7",
+    "lab_title": "Strategic Web Application Security Defense 16",
+    "tactic": "Lateral Movement",
+    "tactic_id": "TA0008",
+    "technique": "Distributed Component Object Model",
+    "technique_id": "T1021.003"
+  },
+  {
+    "lab_id": "62fb4e8f-8884-4f10-ad10-06ba0046f35c",
+    "lab_title": "Tactical Web Application Security Defense 17",
+    "tactic": "Lateral Movement",
+    "tactic_id": "TA0008",
+    "technique": "VNC",
+    "technique_id": "T1021.005"
+  },
+  {
+    "lab_id": "d8c85713-dbda-4348-942f-a5df6031bf9d",
+    "lab_title": "Essential Social Engineering Reconnaissance 18",
+    "tactic": "Reconnaissance",
+    "tactic_id": "TA0043",
+    "technique": "Spearphishing Service",
+    "technique_id": "T1598.001"
+  },
+  {
+    "lab_id": "3b679175-6c2e-4407-b9a8-919acd8e6c3d",
+    "lab_title": "Practical Cloud Security Hunting 19",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "System Firmware",
+    "technique_id": "T1542.001"
+  },
+  {
+    "lab_id": "002f0caf-7533-4843-a594-9b46def187e9",
+    "lab_title": "Hands-on Malware Analysis Engineering 20",
+    "tactic": "Reconnaissance",
+    "tactic_id": "TA0043",
+    "technique": "Search Open Technical Databases",
+    "technique_id": "T1596"
+  },
+  {
+    "lab_id": "13f2b771-14ea-4682-b3d4-b74f976c179b",
+    "lab_title": "Hands-on Social Engineering Hunting 21",
+    "tactic": "Execution",
+    "tactic_id": "TA0002",
+    "technique": "Systemctl",
+    "technique_id": "T1569.003"
+  },
+  {
+    "lab_id": "ab286c68-a329-4e2f-9bc8-096d701ba780",
+    "lab_title": "Core Cryptography Forensics 22",
+    "tactic": "Discovery",
+    "tactic_id": "TA0007",
+    "technique": "Software Discovery",
+    "technique_id": "T1518"
+  },
+  {
+    "lab_id": "8aaf596c-7577-4f62-b912-1b827d28f15f",
+    "lab_title": "Advanced Incident Response Exploitation 23",
+    "tactic": "Discovery",
+    "tactic_id": "TA0007",
+    "technique": "Account Discovery",
+    "technique_id": "T1087"
+  },
+  {
+    "lab_id": "ab6d9515-0df7-4179-9bef-29d12279e3aa",
+    "lab_title": "Strategic Active Directory Exploitation Analysis 24",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Additional Email Delegate Permissions",
+    "technique_id": "T1098.002"
+  },
+  {
+    "lab_id": "1383c13a-e842-45cc-9eca-9d6d9caa863f",
+    "lab_title": "Core Web Application Security Hunting 25",
+    "tactic": "Execution",
+    "tactic_id": "TA0002",
+    "technique": "Poisoned Pipeline Execution",
+    "technique_id": "T1677"
+  },
+  {
+    "lab_id": "f9a420ea-c270-4dc1-9497-a910e910c474",
+    "lab_title": "Tactical Privilege Escalation Auditing 26",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "VBA Stomping",
+    "technique_id": "T1564.007"
+  },
+  {
+    "lab_id": "3f838ab6-9aec-4be3-9df6-e854f82e6dd7",
+    "lab_title": "Definitive Active Directory Exploitation Analysis 27",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Device Registration",
+    "technique_id": "T1098.005"
+  },
+  {
+    "lab_id": "cfce1396-151d-4f2d-b5fc-aba8701f6fce",
+    "lab_title": "Essential Cryptography Reconnaissance 28",
+    "tactic": "Initial Access",
+    "tactic_id": "TA0001",
+    "technique": "Content Injection",
+    "technique_id": "T1659"
+  },
+  {
+    "lab_id": "373c91d5-0cc6-4308-89d8-83b988258e24",
+    "lab_title": "Core Active Directory Exploitation Auditing 29",
+    "tactic": "Credential Access",
+    "tactic_id": "TA0006",
+    "technique": "Credentials In Files",
+    "technique_id": "T1552.001"
+  },
+  {
+    "lab_id": "4fdadebb-5804-43c6-901c-c6759e79381c",
+    "lab_title": "Introductory Cloud Security Reconnaissance 30",
+    "tactic": "Defense Impairment",
+    "tactic_id": "TA0112",
+    "technique": "Gatekeeper Bypass",
+    "technique_id": "T1553.001"
+  },
+  {
+    "lab_id": "b2d1473c-4ef5-4cf1-b822-9a853dfdb660",
+    "lab_title": "Essential Incident Response Forensics 31",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "Build Image on Host",
+    "technique_id": "T1612"
+  },
+  {
+    "lab_id": "873e26e2-cc7b-40b6-8f68-d481b36d1199",
+    "lab_title": "Essential Social Engineering Hunting 32",
+    "tactic": "Exfiltration",
+    "tactic_id": "TA0010",
+    "technique": "Scheduled Transfer",
+    "technique_id": "T1029"
+  },
+  {
+    "lab_id": "555ed3eb-e816-4744-84c6-16f315fd9cbc",
+    "lab_title": "Tactical Malware Analysis Exploitation 33",
+    "tactic": "Collection",
+    "tactic_id": "TA0009",
+    "technique": "Data from Cloud Storage",
+    "technique_id": "T1530"
+  },
+  {
+    "lab_id": "ca7bd95f-1ee5-448e-8fc5-45f71491e0d1",
+    "lab_title": "Core Active Directory Exploitation Defense 34",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "LNK Icon Smuggling",
+    "technique_id": "T1027.012"
+  },
+  {
+    "lab_id": "480f6fbc-8420-4505-bc34-a0c1b883adb0",
+    "lab_title": "Strategic Incident Response Auditing 35",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Dynamic-link Library Injection",
+    "technique_id": "T1055.001"
+  },
+  {
+    "lab_id": "9a6b09fd-a597-4022-94d3-5bee740390d8",
+    "lab_title": "Hands-on Web Application Security Exploitation 36",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "Token Impersonation/Theft",
+    "technique_id": "T1134.001"
+  },
+  {
+    "lab_id": "d8f89785-e9a7-4ffc-a648-338db05444b7",
+    "lab_title": "Advanced Network Forensics Exploitation 37",
+    "tactic": "Execution",
+    "tactic_id": "TA0002",
+    "technique": "Deploy Container",
+    "technique_id": "T1610"
+  },
+  {
+    "lab_id": "003b4f65-4908-4397-833b-1f190aac2cad",
+    "lab_title": "Strategic Cryptography Forensics 38",
+    "tactic": "Discovery",
+    "tactic_id": "TA0007",
+    "technique": "Cloud Infrastructure Discovery",
+    "technique_id": "T1580"
+  },
+  {
+    "lab_id": "8225262c-c737-4511-83d0-20894f74fd49",
+    "lab_title": "Introductory Malware Analysis Hunting 39",
+    "tactic": "Resource Development",
+    "tactic_id": "TA0042",
+    "technique": "Link Target",
+    "technique_id": "T1608.005"
+  },
+  {
+    "lab_id": "2126660e-fc0b-49e0-bc1b-4ab093a8711f",
+    "lab_title": "Core Cryptography Reconnaissance 40",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "Dynamic Linker Hijacking",
+    "technique_id": "T1574.006"
+  },
+  {
+    "lab_id": "fd909e24-8ed7-4154-ae91-bc22d3637f25",
+    "lab_title": "Tactical Cloud Security Engineering 41",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "Clear Command History",
+    "technique_id": "T1070.003"
+  },
+  {
+    "lab_id": "cbf7e4cf-6342-496d-a969-01be271ad110",
+    "lab_title": "Hands-on Cryptography Reconnaissance 42",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Default Accounts",
+    "technique_id": "T1078.001"
+  },
+  {
+    "lab_id": "464e9843-d085-4f7c-81cc-91e514098250",
+    "lab_title": "Strategic IoT Firmware Analysis Forensics 43",
+    "tactic": "Command and Control",
+    "tactic_id": "TA0011",
+    "technique": "DNS",
+    "technique_id": "T1071.004"
+  },
+  {
+    "lab_id": "6aa6d177-aa9a-4cc7-93dc-41b8c54925d3",
+    "lab_title": "Introductory Web Application Security Reconnaissance 44",
+    "tactic": "Persistence",
+    "tactic_id": "TA0003",
+    "technique": "Trap",
+    "technique_id": "T1546.005"
+  },
+  {
+    "lab_id": "8bdb0d7b-ace7-4c25-96e8-72838639bc19",
+    "lab_title": "Essential Malware Analysis Reconnaissance 45",
+    "tactic": "Discovery",
+    "tactic_id": "TA0007",
+    "technique": "Internet Connection Discovery",
+    "technique_id": "T1016.001"
+  },
+  {
+    "lab_id": "e93590a8-16bb-48bf-a562-8d1fd10ffdee",
+    "lab_title": "Core IoT Firmware Analysis Hunting 46",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "Email Spoofing",
+    "technique_id": "T1684.002"
+  },
+  {
+    "lab_id": "0c047897-859c-409f-9f33-e92fa2d09f96",
+    "lab_title": "Strategic IoT Firmware Analysis Defense 47",
+    "tactic": "Exfiltration",
+    "tactic_id": "TA0010",
+    "technique": "Transfer Data to Cloud Account",
+    "technique_id": "T1537"
+  },
+  {
+    "lab_id": "a11650e4-596f-456f-a3bf-f2ab2bdfcd1a",
+    "lab_title": "Core Social Engineering Defense 48",
+    "tactic": "Privilege Escalation",
+    "tactic_id": "TA0004",
+    "technique": "Escape to Host",
+    "technique_id": "T1611"
+  },
+  {
+    "lab_id": "bfbc03e5-1b98-4eed-9ed1-2d26cfc20cea",
+    "lab_title": "Core Privilege Escalation Analysis 49",
+    "tactic": "Execution",
+    "tactic_id": "TA0002",
+    "technique": "BITS Jobs",
+    "technique_id": "T1197"
+  },
+  {
+    "lab_id": "58deb922-b2b7-4de3-8967-8b91a036e973",
+    "lab_title": "Practical IoT Firmware Analysis Exploitation 50",
+    "tactic": "Stealth",
+    "tactic_id": "TA0005",
+    "technique": "VDSO Hijacking",
+    "technique_id": "T1055.014"
+  }
+]

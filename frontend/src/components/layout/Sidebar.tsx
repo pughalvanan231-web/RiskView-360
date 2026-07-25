@@ -95,10 +95,10 @@ export default function Sidebar() {
             to={item.to}
             end={item.to === '/'}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-lg mb-1 text-sm transition-all ${
+              `flex items-center gap-3 px-3 py-2.5 rounded-lg mb-1 text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-crimson-500/10 text-crimson-500 border-l-2 border-crimson-500'
-                  : 'text-gray-400 hover:text-white hover:bg-dark-900'
+                  ? 'bg-primary-500 text-dark-950 shadow-[0_0_15px_rgba(52,224,143,0.3)]'
+                  : 'text-dark-400 hover:text-white hover:bg-dark-900'
               }`
             }
           >

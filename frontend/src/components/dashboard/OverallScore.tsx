@@ -20,7 +20,7 @@ export default function OverallScore({ score, riskLevel }: OverallScoreProps) {
       <h3 className="text-sm font-medium text-dark-400 mb-4">Overall Security Posture</h3>
       <div className="relative w-36 h-36">
         <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="54" fill="none" stroke="#1e293b" strokeWidth="8" />
+          <circle cx="60" cy="60" r="54" fill="none" stroke="var(--bg-dark-900)" strokeWidth="8" />
           <circle
             cx="60" cy="60" r="54" fill="none"
             className={colors.ring}

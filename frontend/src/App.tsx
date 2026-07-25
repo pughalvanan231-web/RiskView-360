@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/layout/Layout';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
@@ -17,6 +18,7 @@ import TrainingPlansPage from './pages/TrainingPlansPage';
 import GapExplorerPage from './pages/GapExplorerPage';
 import ForecastPage from './pages/ForecastPage';
 import AlertsPage from './pages/AlertsPage';
+import MitreCoveragePage from './pages/MitreCoveragePage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
@@ -35,7 +37,7 @@ function AppRoutes() {
         <Route path="employees" element={<EmployeesPage />} />
         <Route path="departments" element={<DepartmentsPage />} />
         <Route path="labs" element={<LabsPage />} />
-        <Route path="mitre" element={<MITREPage />} />
+        <Route path="mitre" element={<MitreCoveragePage />} />
         <Route path="nist" element={<NISTPage />} />
         <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="recommendations" element={<RecommendationsPage />} />
@@ -55,9 +57,11 @@ function AppRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <AppRoutes />
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

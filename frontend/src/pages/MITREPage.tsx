@@ -47,6 +47,24 @@ export default function MITREPage() {
         </p>
       </div>
 
+      {/* AI Insight Message */}
+      <div className="bg-dark-900/80 backdrop-blur-xl border border-primary-500/30 rounded-2xl p-6 shadow-[0_0_30px_rgba(52,224,143,0.1)] relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-transparent pointer-events-none" />
+        <div className="flex gap-4 items-start relative z-10">
+          <div className="w-10 h-10 rounded-full bg-primary-500/20 flex items-center justify-center text-primary-500 flex-shrink-0 shadow-[0_0_15px_rgba(52,224,143,0.4)]">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+          </div>
+          <div>
+            <h3 className="text-white font-bold mb-1">AI Analyst Insight</h3>
+            <p className="text-dark-300 text-sm leading-relaxed">
+              Based on the completed PWNDORA labs mapped against the MITRE ATT&CK framework, the <strong className="text-primary-400 font-semibold drop-shadow-md">Threat Intelligence</strong> department is exceptionally strong in <strong className="text-white">Credential Access</strong> and <strong className="text-white">Execution</strong> tactics.
+              <br />
+              <span className="text-dark-400 mt-2 block">Recommendation: Deploy additional labs targeting <strong className="text-crimson-500 font-semibold drop-shadow-md">Defense Evasion</strong> to the Application Security team to close their current 42% coverage gap.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
         {tactics.map((t) => (
           <button

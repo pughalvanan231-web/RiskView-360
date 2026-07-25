@@ -13,10 +13,10 @@ export default function CoverageGaps({ gaps }: CoverageGapsProps) {
   }));
 
   const getBarColor = (gap: number) => {
-    if (gap > 60) return '#ef4444';
-    if (gap > 40) return '#f97316';
-    if (gap > 20) return '#f59e0b';
-    return '#84cc16';
+    if (gap > 60) return 'var(--color-red-500)';
+    if (gap > 40) return 'var(--color-yellow-500)';
+    if (gap > 20) return 'var(--color-yellow-500)';
+    return 'var(--color-green-500)';
   };
 
   return (
@@ -24,15 +24,15 @@ export default function CoverageGaps({ gaps }: CoverageGapsProps) {
       <h3 className="text-sm font-medium text-dark-400 mb-4">Coverage Gap Analysis</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-          <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 10 }} angle={-45} textAnchor="end" height={60} />
-          <YAxis domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 11 }} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--bg-dark-900)" />
+          <XAxis dataKey="name" tick={{ fill: 'var(--text-dark-400)', fontSize: 10 }} angle={-45} textAnchor="end" height={60} />
+          <YAxis domain={[0, 100]} tick={{ fill: 'var(--text-dark-400)', fontSize: 11 }} />
           <Tooltip
             contentStyle={{
-              backgroundColor: '#1e293b',
-              border: '1px solid #334155',
+              backgroundColor: 'var(--bg-dark-900)',
+              border: '1px solid var(--bg-dark-800)',
               borderRadius: '8px',
-              color: '#e2e8f0',
+              color: 'var(--color-page-text)',
             }}
             formatter={(value: number, name: string) => [`${value}%`, name === 'gap' ? 'Gap' : 'Coverage']}
             labelFormatter={(label, payload) => payload?.[0]?.payload?.fullName || label}
