@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getRecommendations } from '../api/client';
 import { Recommendation } from '../types';
 import LoadingSpinner from '../components/common/LoadingSpinner';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 export default function RecommendationsPage() {
   const [recs, setRecs] = useState<Recommendation[]>([]);
@@ -11,7 +12,7 @@ export default function RecommendationsPage() {
     const fetchData = async () => {
       try {
         const res = await getRecommendations();
-        setRecs(res.data);
+        setRecs(res || []);
       } catch (err) {
         console.error(err);
       } finally {
@@ -27,6 +28,12 @@ export default function RecommendationsPage() {
   const medRecs = recs.filter(r => r.priority === 'medium');
   const lowRecs = recs.filter(r => r.priority === 'low');
 
+  const chartData = [
+    { name: 'High', count: highRecs.length, color: '#ef4444' }, // text-red-500
+    { name: 'Medium', count: medRecs.length, color: '#f59e0b' }, // text-amber-500
+    { name: 'Low', count: lowRecs.length, color: '#10b981' }, // text-emerald-500
+  ];
+
   return (
     <div className="space-y-6">
       <div>
@@ -34,28 +41,24 @@ export default function RecommendationsPage() {
         <p className="text-dark-400 mt-1">AI-driven training recommendations based on coverage gaps</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-dark-900 border border-dark-700 rounded-xl p-6">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-            <p className="text-sm text-dark-400">High Priority</p>
-          </div>
-          <p className="text-3xl font-bold text-white">{highRecs.length}</p>
-        </div>
-        <div className="bg-dark-900 border border-dark-700 rounded-xl p-6">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-3 h-3 bg-amber-500 rounded-full"></div>
-            <p className="text-sm text-dark-400">Medium Priority</p>
-          </div>
-          <p className="text-3xl font-bold text-white">{medRecs.length}</p>
-        </div>
-        <div className="bg-dark-900 border border-dark-700 rounded-xl p-6">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
-            <p className="text-sm text-dark-400">Low Priority</p>
-          </div>
-          <p className="text-3xl font-bold text-white">{lowRecs.length}</p>
-        </div>
+      <div className="bg-dark-900 border border-dark-700 rounded-xl p-6 h-64">
+        <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Recommendation Priorities</h2>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+            <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#9ca3af' }} />
+            <YAxis hide />
+            <Tooltip 
+              cursor={{ fill: 'rgba(255,255,255,0.05)' }} 
+              contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '8px', color: '#fff' }}
+              itemStyle={{ color: '#fff' }}
+            />
+            <Bar dataKey="count" radius={[6, 6, 0, 0]} barSize={60}>
+              {chartData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.color} />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
       </div>
 
       {highRecs.length > 0 && (

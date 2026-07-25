@@ -3,12 +3,13 @@ import { useAuth } from '../../context/AuthContext';
 import {
   LayoutDashboard, Users, Building2, FlaskConical, Shield, Target,
   BarChart3, Lightbulb, Brain, GraduationCap, Search, TrendingUp,
-  Bell, FileText, Settings, LogOut
+  Bell, FileText, Settings, LogOut, Trophy
 } from 'lucide-react';
 
 const navItems = {
   admin: [
     { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
     { to: '/employees', icon: Users, label: 'Employees' },
     { to: '/departments', icon: Building2, label: 'Departments' },
     { to: '/labs', icon: FlaskConical, label: 'Labs' },
@@ -26,6 +27,7 @@ const navItems = {
   ],
   ciso: [
     { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
     { to: '/departments', icon: Building2, label: 'Departments' },
     { to: '/mitre', icon: Shield, label: 'MITRE ATT&CK' },
     { to: '/nist', icon: Target, label: 'NIST CSF' },
@@ -40,6 +42,7 @@ const navItems = {
   ],
   manager: [
     { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
     { to: '/employees', icon: Users, label: 'Employees' },
     { to: '/departments', icon: Building2, label: 'Departments' },
     { to: '/labs', icon: FlaskConical, label: 'Labs' },
@@ -50,6 +53,7 @@ const navItems = {
   ],
   team_lead: [
     { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
     { to: '/employees', icon: Users, label: 'Team Members' },
     { to: '/labs', icon: FlaskConical, label: 'Labs' },
     { to: '/analytics', icon: BarChart3, label: 'Analytics' },
@@ -58,6 +62,7 @@ const navItems = {
   ],
   employee: [
     { to: '/', icon: LayoutDashboard, label: 'My Dashboard' },
+    { to: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
     { to: '/labs', icon: FlaskConical, label: 'My Labs' },
     { to: '/recommendations', icon: Lightbulb, label: 'Recommended' },
     { to: '/training-plans', icon: GraduationCap, label: 'Training Plan' },

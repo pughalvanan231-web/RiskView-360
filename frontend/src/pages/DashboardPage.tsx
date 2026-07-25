@@ -7,11 +7,12 @@ import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 
 export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
+  const [history, setHistory] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([getDashboard(), getMitreCoverage(), getNistScores(), getHistory()])
-      .then(([d, m, n, h]) => { setData(d); })
+      .then(([d, m, n, h]) => { setData(d); setHistory(h); })
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
@@ -86,7 +87,7 @@ export default function DashboardPage() {
                 <div className="absolute top-16 left-[50%] w-[33%] p-3 rounded-xl bg-white shadow-xl z-10 flex items-center justify-between">
                   <div>
                     <h4 className="text-dark-950 font-bold text-sm">Training Block</h4>
-                    <p className="text-dark-950/70 text-xs">Identity Security</p>
+                    <p className="text-black text-xs">Identity Security</p>
                   </div>
                   <div className="flex -space-x-2">
                     <div className="w-6 h-6 rounded-full bg-gray-200 border-2 border-white" />
@@ -296,8 +297,20 @@ export default function DashboardPage() {
               ))}
             </div>
 
-            {/* Robot Image Overlay */}
-            <img src="/assets/robot_head.png" alt="AI Robot" className="absolute right-[-20px] top-[25%] w-48 opacity-90 object-contain drop-shadow-2xl z-0" />
+            {/* Background Mini Graph Overlay */}
+            <div className="absolute right-0 bottom-0 w-full h-32 opacity-20 pointer-events-none z-0 overflow-hidden">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={history}>
+                  <defs>
+                    <linearGradient id="aiTrend" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="var(--color-primary-500)" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="var(--color-primary-500)" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <Area type="monotone" dataKey="score" stroke="var(--color-primary-500)" fillOpacity={1} fill="url(#aiTrend)" strokeWidth={2} />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
           </div>
 
         </div>

@@ -30,11 +30,16 @@ export default function Highcharts3DPie({ data, colors }: Highcharts3DPieProps) 
     chart: {
       type: 'pie',
       backgroundColor: 'transparent',
+      margin: [20, 20, 20, 20],
+      spacing: [0, 0, 0, 0],
       options3d: {
         enabled: true,
         alpha: 45,
         beta: 0
       }
+    },
+    accessibility: {
+      enabled: false
     },
     title: {
       text: undefined
@@ -48,6 +53,8 @@ export default function Highcharts3DPie({ data, colors }: Highcharts3DPieProps) 
     },
     plotOptions: {
       pie: {
+        size: '80%',
+        center: ['50%', '50%'],
         allowPointSelect: true,
         cursor: 'pointer',
         depth: 35,
@@ -55,6 +62,7 @@ export default function Highcharts3DPie({ data, colors }: Highcharts3DPieProps) 
           enabled: true,
           format: '{point.name}',
           color: '#ffffff',
+          distance: 15,
           style: {
             textOutline: 'none',
             fontWeight: 'normal',

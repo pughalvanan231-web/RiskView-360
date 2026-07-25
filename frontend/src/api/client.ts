@@ -1,9 +1,15 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
   timeout: 30000,
 });
+
+export const loginUser = (data: any) => 
+  api.post('/auth/login', data).then(r => r.data);
+
+export const signupUser = (data: any) => 
+  api.post('/auth/signup', data).then(r => r.data);
 
 export const getDashboard = (orgId?: string) =>
   api.get('/dashboard', { params: { org_id: orgId } }).then(r => r.data);
@@ -16,6 +22,15 @@ export const getUser = (userId: string) =>
 
 export const getLabs = (params?: { category?: string; difficulty?: string }) =>
   api.get('/labs', { params }).then(r => r.data);
+
+export const getLab = (id: string) =>
+  api.get(`/labs/${id}`).then(r => r.data);
+
+export const getLabQuestions = (id: string) =>
+  api.get(`/labs/${id}/questions`).then(r => r.data);
+
+export const submitLabResult = (id: string, data: any) =>
+  api.post(`/labs/${id}/submit`, data).then(r => r.data);
 
 export const createLab = (data: Partial<import('../types').Lab>) =>
   api.post('/labs', data).then(r => r.data);
@@ -91,5 +106,8 @@ export const generateUsers = () =>
 
 export const generateLabs = () =>
   api.post('/generate/labs').then(r => r.data);
+
+export const getLeaderboard = (params?: { role?: string; org_id?: string }) =>
+  api.get('/leaderboard', { params }).then(r => r.data);
 
 export default api;

@@ -67,13 +67,6 @@ export default function AnalyticsPage() {
           <div className="h-[250px] w-full">
             <Highcharts3DPie data={skillDist} colors={skillColors.map(c => c.replace('var(--color-green-500)', '#34e08f').replace('var(--color-primary-400)', '#5df0a6').replace('var(--color-yellow-500)', '#f59e0b').replace('var(--color-red-500)', '#ef4444'))} />
           </div>
-          <div className="flex flex-wrap justify-center gap-3 mt-2">
-            {skillDist.map((s, i) => (
-              <span key={i} className="flex items-center gap-1.5 text-xs text-gray-400">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: skillColors[i % skillColors.length] }} />{s.name}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
 

@@ -3,10 +3,12 @@ import { getLabs, getLabCategories, createLab } from '../api/client';
 import { Lab } from '../types';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const PAGE_SIZE = 12;
 
 export default function LabsPage() {
+  const navigate = useNavigate();
   const [labs, setLabs] = useState<Lab[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -58,10 +60,10 @@ export default function LabsPage() {
 
   if (loading) return <LoadingSpinner />;
 
-  const redTeamCategories = ["Malware Analysis", "Web Application Security", "Privilege Escalation", "Active Directory Exploitation", "Social Engineering", "Exploit Development", "Credential Access", "Defense Evasion"];
-  const blueTeamCategories = ["Network Forensics", "Incident Response", "Log Analysis", "Network Security", "Digital Forensics", "Email Security", "Analysis"];
-  const purpleTeamCategories = ["Cloud Security", "Architecture"];
-  const yellowTeamCategories = ["IoT Firmware Analysis", "Cryptography", "Hardware Security"];
+  const redTeamCategories = ["Malware Analysis", "Web Application Security", "Privilege Escalation", "Active Directory Exploitation", "Social Engineering", "Exploit Development", "Credential Access", "Initial Access", "Execution", "Lateral Movement", "Command and Control", "Exfiltration"];
+  const blueTeamCategories = ["Network Forensics", "Incident Response", "Log Analysis", "Network Security", "Digital Forensics", "Email Security", "Analysis", "Detection", "Discovery", "Collection"];
+  const purpleTeamCategories = ["Cloud Security", "Architecture", "Defense Evasion", "Reconnaissance", "Resource Development"];
+  const yellowTeamCategories = ["IoT Firmware Analysis", "Cryptography", "Hardware Security", "Persistence", "Impact"];
 
   const redTeamCount = (labs || []).filter(l => redTeamCategories.includes(l.category)).length;
   const blueTeamCount = (labs || []).filter(l => blueTeamCategories.includes(l.category)).length;
@@ -282,7 +284,7 @@ export default function LabsPage() {
             <h2 className="text-xl font-bold text-white mb-2">Explore Labs</h2>
           </div>
           {paginated.map((lab) => (
-            <a key={lab.id} href="https://labs.pwndora.net/lab_cards" target="_blank" rel="noopener noreferrer" className="bg-[var(--bg-dark-900)] border border-[var(--bg-dark-800)] rounded-2xl p-5 transition-all duration-300 shadow-xl group flex flex-col h-full cursor-pointer relative overflow-hidden hover-thunder">
+            <div key={lab.id} onClick={() => navigate(`/labs/${lab.id}/execute`)} className="bg-[var(--bg-dark-900)] border border-[var(--bg-dark-800)] rounded-2xl p-5 transition-all duration-300 shadow-xl group flex flex-col h-full cursor-pointer relative overflow-hidden hover-thunder">
               <div className="flex justify-between items-start w-full">
                 {/* Animal Avatar using Dicebear Bottts with distinct animal-like seeds */}
                 <div className="w-16 h-16 rounded-full bg-[var(--bg-dark-900)] p-1 border-2 border-primary-500/30 overflow-hidden shadow-lg shadow-primary-500/10">
@@ -310,7 +312,7 @@ export default function LabsPage() {
                   <p className="text-[var(--text-dark-400)] text-xs leading-relaxed line-clamp-3">{lab.description}</p>
                 </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       ) : (
@@ -326,7 +328,7 @@ export default function LabsPage() {
             </thead>
             <tbody className="divide-y divide-dark-800">
               {paginated.map((lab) => (
-                <tr key={lab.id} onClick={() => window.open('https://labs.pwndora.net/lab_cards', '_blank')} className="hover:bg-dark-800/50 transition-colors cursor-pointer hover-thunder relative">
+                <tr key={lab.id} onClick={() => navigate(`/labs/${lab.id}/execute`)} className="hover:bg-dark-800/50 transition-colors cursor-pointer hover-thunder relative">
                   <td className="px-6 py-4 text-sm text-white font-medium">{lab.title}</td>
                   <td className="px-6 py-4 text-sm text-dark-300">{lab.category}</td>
                   <td className="px-6 py-4">

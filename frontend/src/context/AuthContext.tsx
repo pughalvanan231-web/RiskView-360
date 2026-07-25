@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { loginUser, signupUser } from '../api/client';
 
 interface AuthUser {
+  id?: string;
   name: string;
   email: string;
   role: string;
@@ -11,8 +13,8 @@ interface AuthUser {
 interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
-  login: (email: string, password: string, role?: string) => boolean;
-  signup: (name: string, email: string, password: string, role: string, org?: string, department?: string) => boolean;
+  login: (email: string, password: string, role?: string) => Promise<boolean>;
+  signup: (name: string, email: string, password: string, role: string, org?: string, department?: string) => Promise<boolean>;
   logout: () => void;
   pendingEmail: string | null;
   clearPendingEmail: () => void;
@@ -27,7 +29,13 @@ const PENDING_EMAIL_KEY = 'riskview360_pending_email';
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => {
     const stored = localStorage.getItem(CURRENT_USER_KEY);
-    return stored ? JSON.parse(stored) : null;
+    if (!stored) return null;
+    const parsed = JSON.parse(stored);
+    if (!parsed.id) {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      return null;
+    }
+    return parsed;
   });
   const [pendingEmail, setPendingEmail] = useState<string | null>(
     localStorage.getItem(PENDING_EMAIL_KEY)
@@ -43,29 +51,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem(PENDING_EMAIL_KEY);
   }, [pendingEmail]);
 
-  const getUsers = (): Record<string, any> => {
-    const stored = localStorage.getItem(USERS_KEY);
-    return stored ? JSON.parse(stored) : {};
-  };
-
-  const login = (email: string, password: string, role?: string): boolean => {
-    const users = getUsers();
-    const key = email.toLowerCase();
-    if (users[key] && users[key].password === password) {
-      setUser({ ...users[key], role: role || users[key].role });
-      return true;
+  const login = async (email: string, password: string, role?: string): Promise<boolean> => {
+    try {
+      const res = await loginUser({ email, password, role });
+      if (res && res.user) {
+        setUser(res.user);
+        return true;
+      }
+      return false;
+    } catch (err) {
+      console.error("Login failed:", err);
+      return false;
     }
-    setUser({ name: email.split('@')[0].replace(/\./g, ' ').replace(/\b\w/g, c => c.toUpperCase()), email, role: role || 'admin', organization: 'CyberDefense Corp' });
-    return true;
   };
 
-  const signup = (name: string, email: string, password: string, role: string, org?: string, department?: string): boolean => {
-    const users = getUsers();
-    const key = email.toLowerCase();
-    users[key] = { name, email, password, role, organization: org || 'CyberDefense Corp', department };
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    setUser({ name, email, role, organization: org || 'CyberDefense Corp', department });
-    return true;
+  const signup = async (name: string, email: string, password: string, role: string, org?: string, department?: string): Promise<boolean> => {
+    try {
+      const res = await signupUser({ name, email, password, role, organization: org, department });
+      if (res && res.user) {
+        setUser(res.user);
+        return true;
+      }
+      return false;
+    } catch (err) {
+      console.error("Signup failed:", err);
+      return false;
+    }
   };
 
   const logout = () => {

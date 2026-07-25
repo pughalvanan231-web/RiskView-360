@@ -64,11 +64,11 @@ export default function LoginPage() {
     setLoginError('');
     setIsLoading(true);
     await new Promise(r => setTimeout(r, 800));
-    const success = login(email, password, selectedRole as any);
+    const success = await login(email, password, selectedRole as any);
     if (success) {
       navigate('/');
     } else {
-      setLoginError('Invalid email or password. Please register first.');
+      setLoginError('Invalid email or password.');
     }
     setIsLoading(false);
   };
@@ -168,7 +168,7 @@ export default function LoginPage() {
                   <div className="w-8 h-8 rounded-lg bg-crimson-500/10 border border-crimson-500/20 flex items-center justify-center">
                     <div className="w-2 h-2 rounded-full bg-crimson-500 shadow-sm shadow-crimson-500/50" />
                   </div>
-                  <span className="text-gray-300 text-sm">{f}</span>
+                  <span className="text-white text-sm font-medium">{f}</span>
                 </motion.div>
               ))}
             </motion.div>
@@ -263,7 +263,7 @@ export default function LoginPage() {
                             readOnly={!!pendingEmail}
                             placeholder="you@company.com"
                             required
-className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-11 pr-4 py-3.5 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300 ${
+className={`w-full bg-white border border-crimson-500/15 rounded-xl pl-11 pr-4 py-3.5 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300 ${
                             pendingEmail ? 'opacity-70 cursor-not-allowed' : ''
                           }`}
                           />
@@ -284,7 +284,7 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Enter your password"
                             required
-                            className="w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-11 pr-11 py-3.5 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
+                            className="w-full bg-white border border-crimson-500/15 rounded-xl pl-11 pr-11 py-3.5 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
                           />
                           <button
                             type="button"
@@ -387,28 +387,30 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                             )}
                           </span>
                         </motion.button>
+                        
+                        {/* Sample Credentials Box */}
+                        <div className="mt-6 p-4 rounded-xl bg-orange-500/10 border border-orange-500/30">
+                          <p className="text-xs font-semibold text-orange-400 uppercase tracking-wider mb-2">Sample Credentials</p>
+                          <div className="grid grid-cols-2 gap-2 text-sm text-gray-400">
+                            <div 
+                              className="col-span-2 flex items-center justify-between p-2 rounded hover:bg-orange-500/20 cursor-pointer transition-colors"
+                              onClick={() => { setEmail('james.wilson@cyberdefense.com'); setPassword('password123'); setSelectedRole('ciso'); }}
+                            >
+                              <div><span className="text-white font-medium">CISO:</span> james.wilson@...</div>
+                              <div className="text-xs">password123</div>
+                            </div>
+                            <div 
+                              className="col-span-2 flex items-center justify-between p-2 rounded hover:bg-orange-500/20 cursor-pointer transition-colors"
+                              onClick={() => { setEmail('maria.garcia@cyberdefense.com'); setPassword('password123'); setSelectedRole('manager'); }}
+                            >
+                              <div><span className="text-white font-medium">Manager:</span> maria.garcia@...</div>
+                              <div className="text-xs">password123</div>
+                            </div>
+                          </div>
+                        </div>
                       </motion.div>
                     </form>
 
-                    <div className="flex items-center gap-4 my-5">
-                      <div className="flex-1 h-px bg-crimson-500/15" />
-                      <span className="text-xs text-gray-500 uppercase tracking-wider">or</span>
-                      <div className="flex-1 h-px bg-crimson-500/15" />
-                    </div>
-
-                    <motion.button
-                      whileHover={{ scale: 1.02, backgroundColor: 'rgba(139,0,0,0.2)' }}
-                      whileTap={{ scale: 0.98 }}
-                      className="w-full py-3 rounded-xl border border-crimson-500/15 bg-crimson-700/10 text-white text-sm font-medium flex items-center justify-center gap-3 transition-all duration-300"
-                    >
-                      <svg className="w-5 h-5" viewBox="0 0 24 24">
-                        <path fill="var(--color-primary-400)" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                        <path fill="var(--color-green-500)" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                        <path fill="var(--color-yellow-500)" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                        <path fill="var(--color-red-500)" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-                      </svg>
-                      Continue with Google
-                    </motion.button>
 
                     <p className="text-center text-sm text-gray-500 mt-5">
                       {view === 'login' ? "Don't have an account? " : 'Already have an account? '}
@@ -436,7 +438,7 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                           onChange={(e) => setRegName(e.target.value)}
                           placeholder="John Doe"
                           required
-                          className="w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
+                          className="w-full bg-white border border-crimson-500/15 rounded-xl px-4 py-3 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
                         />
                       </motion.div>
 
@@ -449,7 +451,7 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                             onChange={(e) => setRegOrg(e.target.value)}
                             placeholder="Acme Corp"
                             required
-                            className="w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
+                            className="w-full bg-white border border-crimson-500/15 rounded-xl px-4 py-3 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
                           />
                         </div>
                         <div>
@@ -460,7 +462,7 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                             onChange={(e) => setRegDept(e.target.value)}
                             placeholder="Security"
                             required
-                            className="w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
+                            className="w-full bg-white border border-crimson-500/15 rounded-xl px-4 py-3 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
                           />
                         </div>
                       </motion.div>
@@ -473,7 +475,7 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                           onChange={(e) => setRegEmail(e.target.value)}
                           placeholder="you@company.com"
                           required
-                          className="w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
+                          className="w-full bg-white border border-crimson-500/15 rounded-xl px-4 py-3 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
                         />
                       </motion.div>
 
@@ -486,7 +488,7 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                             onChange={(e) => setRegPassword(e.target.value)}
                             placeholder="Min 4 characters"
                             required
-                            className="w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
+                            className="w-full bg-white border border-crimson-500/15 rounded-xl px-4 py-3 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
                           />
                         </div>
                         <div>
@@ -497,7 +499,7 @@ className={`w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl pl-
                             onChange={(e) => setRegConfirm(e.target.value)}
                             placeholder="Repeat password"
                             required
-                            className="w-full bg-crimson-700/10 border border-crimson-500/15 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-crimson-700/15 focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
+                            className="w-full bg-white border border-crimson-500/15 rounded-xl px-4 py-3 text-black font-medium text-sm placeholder-gray-600 focus:outline-none focus:border-crimson-500/60 focus:bg-white focus:shadow-[0_0_25px_rgba(225,6,0,0.15)] transition-all duration-300"
                           />
                         </div>
                       </motion.div>

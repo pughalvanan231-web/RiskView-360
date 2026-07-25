@@ -16,9 +16,11 @@ import DepartmentsPage from './pages/DepartmentsPage';
 import AIIAdvisorPage from './pages/AIAdvisorPage';
 import TrainingPlansPage from './pages/TrainingPlansPage';
 import GapExplorerPage from './pages/GapExplorerPage';
+import LeaderboardPage from './pages/LeaderboardPage';
 import ForecastPage from './pages/ForecastPage';
 import AlertsPage from './pages/AlertsPage';
 import MitreCoveragePage from './pages/MitreCoveragePage';
+import LabExecutionPage from './pages/LabExecutionPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
@@ -37,7 +39,8 @@ function AppRoutes() {
         <Route path="employees" element={<EmployeesPage />} />
         <Route path="departments" element={<DepartmentsPage />} />
         <Route path="labs" element={<LabsPage />} />
-        <Route path="mitre" element={<MitreCoveragePage />} />
+        <Route path="labs/:labId/execute" element={<LabExecutionPage />} />
+        <Route path="mitre" element={<MITREPage />} />
         <Route path="nist" element={<NISTPage />} />
         <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="recommendations" element={<RecommendationsPage />} />
@@ -45,6 +48,7 @@ function AppRoutes() {
         <Route path="training-plans" element={<TrainingPlansPage />} />
         <Route path="gap-explorer" element={<GapExplorerPage />} />
         <Route path="forecast" element={<ForecastPage />} />
+        <Route path="leaderboard" element={<LeaderboardPage />} />
         <Route path="alerts" element={<AlertsPage />} />
         <Route path="export" element={<ExportPage />} />
         <Route path="settings" element={<SettingsPage />} />
