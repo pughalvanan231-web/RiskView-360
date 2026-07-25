@@ -5,21 +5,76 @@ const api = axios.create({
   timeout: 30000,
 });
 
-export const getDashboard = () => api.get('/dashboard');
-export const getUsers = (params?: Record<string, string>) => api.get('/users', { params });
-export const getUser = (id: string) => api.get(`/users/${id}`);
-export const getLabs = (params?: Record<string, string>) => api.get('/labs', { params });
-export const getLabCategories = () => api.get('/labs/categories');
-export const getLabDetail = (id: string) => api.get(`/labs/${id}`);
-export const getMitreCoverage = (params?: Record<string, string>) => api.get('/mitre', { params });
-export const getMitreTechniques = (params?: Record<string, string>) => api.get('/mitre/techniques', { params });
-export const getNistScores = (params?: Record<string, string>) => api.get('/nist', { params });
-export const getPosture = (params?: Record<string, string>) => api.get('/posture', { params });
-export const getHistory = (params?: Record<string, string>) => api.get('/history', { params });
-export const getRecommendations = (params?: Record<string, string>) => api.get('/recommendations', { params });
-export const getPostureExport = (params?: Record<string, string>) => api.get('/riskview360/posture-export', { params });
-export const generateAllData = () => api.post('/generate/data');
-export const generateUsers = () => api.post('/generate/users');
-export const generateLabs = () => api.post('/generate/labs');
+export const getDashboard = (orgId?: string) =>
+  api.get('/dashboard', { params: { org_id: orgId } }).then(r => r.data);
+
+export const getUsers = (params?: { department?: string; role?: string; org_id?: string }) =>
+  api.get('/users', { params }).then(r => r.data);
+
+export const getUser = (userId: string) =>
+  api.get(`/users/${userId}`).then(r => r.data);
+
+export const getLabs = (params?: { category?: string; difficulty?: string }) =>
+  api.get('/labs', { params }).then(r => r.data);
+
+export const createLab = (data: Partial<import('../types').Lab>) =>
+  api.post('/labs', data).then(r => r.data);
+
+export const getLabCategories = () =>
+  api.get('/labs/categories').then(r => r.data);
+
+export const getMitreCoverage = (params?: { org_id?: string }) =>
+  api.get('/mitre', { params }).then(r => r.data);
+
+export const getMitreTechniques = (params?: { tactic?: string; org_id?: string }) =>
+  api.get('/mitre/techniques', { params }).then(r => r.data);
+
+export const getNistScores = (params?: { org_id?: string }) =>
+  api.get('/nist', { params }).then(r => r.data);
+
+export const getPosture = (params?: { org_id?: string }) =>
+  api.get('/posture', { params }).then(r => r.data);
+
+export const getHistory = (params?: { org_id?: string; months?: number }) =>
+  api.get('/history', { params }).then(r => r.data);
+
+export const getRecommendations = (params?: { org_id?: string }) =>
+  api.get('/recommendations', { params }).then(r => r.data);
+
+export const getPostureExport = (params?: { org_id?: string }) =>
+  api.get('/riskview360/posture-export', { params }).then(r => r.data);
+
+export const getDepartments = (params?: { org_id?: string }) =>
+  api.get('/departments', { params }).then(r => r.data);
+
+export const getDepartment = (deptId: string) =>
+  api.get(`/departments/${deptId}`).then(r => r.data);
+
+export const getAnalytics = (params?: { org_id?: string }) =>
+  api.get('/analytics', { params }).then(r => r.data);
+
+export const getForecast = (params?: { org_id?: string }) =>
+  api.get('/forecast', { params }).then(r => r.data);
+
+export const getAlerts = (params?: { org_id?: string }) =>
+  api.get('/alerts', { params }).then(r => r.data);
+
+export const getAISummary = (params?: { org_id?: string }) =>
+  api.get('/ai-advisor', { params }).then(r => r.data);
+
+export const getTrainingPlans = (params?: { org_id?: string }) =>
+  api.get('/training-plans', { params }).then(r => r.data);
+
+export const getCoverageGaps = (params?: { org_id?: string }) =>
+  api.get('/coverage-gaps', { params }).then(r => r.data);
+
+export const generateAllData = () =>
+  api.post('/generate/data').then(r => r.data);
+
+export const generateUsers = () =>
+  api.post('/generate/users').then(r => r.data);
+
+export const generateLabs = () =>
+  api.post('/generate/labs').then(r => r.data);
 
 export default api;

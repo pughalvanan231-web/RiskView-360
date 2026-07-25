@@ -11,44 +11,44 @@ import AnalyticsPage from './pages/AnalyticsPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import ExportPage from './pages/ExportPage';
 import SettingsPage from './pages/SettingsPage';
+import DepartmentsPage from './pages/DepartmentsPage';
+import AIIAdvisorPage from './pages/AIAdvisorPage';
+import TrainingPlansPage from './pages/TrainingPlansPage';
+import GapExplorerPage from './pages/GapExplorerPage';
+import ForecastPage from './pages/ForecastPage';
+import AlertsPage from './pages/AlertsPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
   return <>{children}</>;
 }
 
 function AppRoutes() {
-  const { user, isAuthenticated } = useAuth();
-
-  if (!isAuthenticated) {
-    return (
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<LoginPage />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
-    );
-  }
-
+  const { isAuthenticated } = useAuth();
   return (
-    <Layout currentRole={user!.role} onRoleChange={() => {}}>
-      <Routes>
-        <Route path="/login" element={<Navigate to="/" replace />} />
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/employees" element={<EmployeesPage />} />
-        <Route path="/labs" element={<LabsPage />} />
-        <Route path="/mitre" element={<MITREPage />} />
-        <Route path="/nist" element={<NISTPage />} />
-        <Route path="/analytics" element={<AnalyticsPage />} />
-        <Route path="/recommendations" element={<RecommendationsPage />} />
-        <Route path="/export" element={<ExportPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Layout>
+    <Routes>
+      <Route path="/login" element={isAuthenticated ? <Navigate to="/" replace /> : <LoginPage />} />
+      <Route path="/register" element={isAuthenticated ? <Navigate to="/" replace /> : <LoginPage />} />
+      <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+        <Route index element={<DashboardPage />} />
+        <Route path="employees" element={<EmployeesPage />} />
+        <Route path="departments" element={<DepartmentsPage />} />
+        <Route path="labs" element={<LabsPage />} />
+        <Route path="mitre" element={<MITREPage />} />
+        <Route path="nist" element={<NISTPage />} />
+        <Route path="analytics" element={<AnalyticsPage />} />
+        <Route path="recommendations" element={<RecommendationsPage />} />
+        <Route path="ai-advisor" element={<AIIAdvisorPage />} />
+        <Route path="training-plans" element={<TrainingPlansPage />} />
+        <Route path="gap-explorer" element={<GapExplorerPage />} />
+        <Route path="forecast" element={<ForecastPage />} />
+        <Route path="alerts" element={<AlertsPage />} />
+        <Route path="export" element={<ExportPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

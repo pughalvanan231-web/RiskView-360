@@ -80,7 +80,7 @@ export default function LoginPage() {
     if (regPassword.length < 4) { setRegError('Password must be at least 4 characters'); return; }
     setIsLoading(true);
     await new Promise(r => setTimeout(r, 800));
-    signup({ name: regName, email: regEmail, password: regPassword, role: regRole as any, organization: regOrg, department: regDept });
+    signup(regName, regEmail, regPassword, regRole as any, regOrg, regDept);
     setIsLoading(false);
     setView('login');
     setEmail(regEmail);

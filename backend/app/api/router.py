@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.api.routes import dashboard, users, labs, mitre, nist, posture, history, recommendations, export, generate
+from app.api.routes import dashboard, users, labs, mitre, nist, posture, history, recommendations, export, generate, departments, analytics, forecast, alerts, ai_advisor, training_plans, gap_explorer
 
 api_router = APIRouter(prefix="/api")
 
@@ -13,3 +13,10 @@ api_router.include_router(history.router)
 api_router.include_router(recommendations.router)
 api_router.include_router(export.router)
 api_router.include_router(generate.router)
+api_router.include_router(departments.router)
+api_router.include_router(analytics.router)
+api_router.include_router(forecast.router)
+api_router.include_router(alerts.router)
+api_router.include_router(ai_advisor.router)
+api_router.include_router(training_plans.router)
+api_router.include_router(gap_explorer.router)

@@ -1,22 +1,15 @@
-import { ReactNode } from 'react';
+import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
-import { Role } from '../../types';
 
-interface LayoutProps {
-  children: ReactNode;
-  currentRole: Role;
-  onRoleChange: (role: Role) => void;
-}
-
-export default function Layout({ children, currentRole, onRoleChange }: LayoutProps) {
+export default function Layout() {
   return (
     <div className="min-h-screen bg-dark-950">
-      <Sidebar currentRole={currentRole} />
+      <Sidebar />
       <div className="ml-64">
-        <Header currentRole={currentRole} onRoleChange={onRoleChange} />
-        <main className="p-8">
-          {children}
+        <Header />
+        <main className="p-6">
+          <Outlet />
         </main>
       </div>
     </div>

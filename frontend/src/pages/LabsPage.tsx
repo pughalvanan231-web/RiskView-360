@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { getLabs, getLabCategories } from '../api/client';
+import { getLabs, getLabCategories, createLab } from '../api/client';
 import { Lab } from '../types';
 import LoadingSpinner from '../components/common/LoadingSpinner';
+import { useAuth } from '../context/AuthContext';
 
 const PAGE_SIZE = 12;
 
@@ -14,6 +15,28 @@ export default function LabsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [selectedTeam, setSelectedTeam] = useState<'red' | 'blue' | 'purple' | 'yellow' | null>(null);
+  
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [newLab, setNewLab] = useState({ title: '', category: '', difficulty: 'beginner', description: '', estimated_time: 60 });
+
+  const handleAddLab = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const created = await createLab(newLab);
+      setLabs([created, ...labs]);
+      setIsAddModalOpen(false);
+      setNewLab({ title: '', category: '', difficulty: 'beginner', description: '', estimated_time: 60 });
+      if (!categories.includes(created.category)) {
+        setCategories([...categories, created.category]);
+      }
+    } catch (err) {
+      console.error('Failed to create lab', err);
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -22,8 +45,8 @@ export default function LabsPage() {
           getLabs(),
           getLabCategories(),
         ]);
-        setLabs(labsRes.data);
-        setCategories(catsRes.data);
+        setLabs(labsRes || []);
+        setCategories(catsRes || []);
       } catch (err) {
         console.error(err);
       } finally {
@@ -35,7 +58,22 @@ export default function LabsPage() {
 
   if (loading) return <LoadingSpinner />;
 
-  const filtered = labs.filter(lab => {
+  const redTeamCategories = ["Malware Analysis", "Web Application Security", "Privilege Escalation", "Active Directory Exploitation", "Social Engineering", "Exploit Development", "Credential Access", "Defense Evasion"];
+  const blueTeamCategories = ["Network Forensics", "Incident Response", "Log Analysis", "Network Security", "Digital Forensics", "Email Security", "Analysis"];
+  const purpleTeamCategories = ["Cloud Security", "Architecture"];
+  const yellowTeamCategories = ["IoT Firmware Analysis", "Cryptography", "Hardware Security"];
+
+  const redTeamCount = (labs || []).filter(l => redTeamCategories.includes(l.category)).length;
+  const blueTeamCount = (labs || []).filter(l => blueTeamCategories.includes(l.category)).length;
+  const purpleTeamCount = (labs || []).filter(l => purpleTeamCategories.includes(l.category)).length;
+  const yellowTeamCount = (labs || []).filter(l => yellowTeamCategories.includes(l.category)).length;
+
+  const filtered = (labs || []).filter(lab => {
+    if (selectedTeam === 'red' && !redTeamCategories.includes(lab.category)) return false;
+    if (selectedTeam === 'blue' && !blueTeamCategories.includes(lab.category)) return false;
+    if (selectedTeam === 'purple' && !purpleTeamCategories.includes(lab.category)) return false;
+    if (selectedTeam === 'yellow' && !yellowTeamCategories.includes(lab.category)) return false;
+
     const matchCat = !filterCat || lab.category === filterCat;
     const matchDiff = !filterDiff || lab.difficulty === filterDiff;
     const matchSearch = !searchQuery || lab.title.toLowerCase().includes(searchQuery.toLowerCase()) || lab.category.toLowerCase().includes(searchQuery.toLowerCase());
@@ -47,10 +85,10 @@ export default function LabsPage() {
 
   const getDiffColor = (diff: string) => {
     switch (diff) {
-      case 'expert': return 'bg-red-500/20 text-red-400 border-red-500/30';
-      case 'advanced': return 'bg-orange-500/20 text-orange-400 border-orange-500/30';
-      case 'intermediate': return 'bg-amber-500/20 text-amber-400 border-amber-500/30';
-      default: return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+      case 'expert': return 'bg-[#3a1515] text-[#ff4d4d] border-[#ff4d4d]/50';
+      case 'advanced': return 'bg-[#3a2010] text-[#ff8c00] border-[#ff8c00]/50';
+      case 'intermediate': return 'bg-[#2a2310] text-[#e0a614] border-[#e0a614]/50';
+      default: return 'bg-[#0e2714] text-[#2db555] border-[#2db555]/50';
     }
   };
 
@@ -88,6 +126,14 @@ export default function LabsPage() {
           <p className="text-dark-400 mt-1">PWNDORA training lab catalog</p>
         </div>
         <div className="flex gap-2">
+          {isAdmin && (
+            <button
+              onClick={() => setIsAddModalOpen(true)}
+              className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm hover:bg-primary-500 transition-colors"
+            >
+              Add Lab
+            </button>
+          )}
           <button onClick={() => setViewMode('grid')} className={`p-2 rounded-lg ${viewMode === 'grid' ? 'bg-primary-600/20 text-primary-400' : 'bg-dark-800 text-dark-400 hover:text-white'}`}>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -101,22 +147,96 @@ export default function LabsPage() {
         </div>
       </div>
 
-      {/* Summary */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        {['beginner', 'intermediate', 'advanced', 'expert'].map(diff => (
-          <div key={diff} className="bg-dark-900 border border-dark-700 rounded-xl p-3 text-center">
-            <p className={`text-lg font-bold ${
-              diff === 'expert' ? 'text-red-400' : diff === 'advanced' ? 'text-orange-400' :
-              diff === 'intermediate' ? 'text-amber-400' : 'text-emerald-400'
-            }`}>{labs.filter(l => l.difficulty === diff).length}</p>
-            <p className="text-xs text-dark-400 capitalize">{diff}</p>
+      {/* Explore by Teams or Team View */}
+      {!selectedTeam ? (
+        <div>
+          <h2 className="text-xl font-bold text-white mb-4">Explore by Teams</h2>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div onClick={() => setSelectedTeam('red')} className="bg-[#ff4d4d]/10 border border-[#ff4d4d]/20 rounded-xl p-4 flex items-center gap-4 cursor-pointer hover:bg-[#ff4d4d]/20 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-[#ff4d4d]/20 flex items-center justify-center text-[#ff4d4d]">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <div>
+                <h3 className="text-white font-bold text-sm">Red Team</h3>
+                <p className="text-[#ff4d4d] text-xs font-medium">{redTeamCount} labs &rarr;</p>
+              </div>
+            </div>
+            <div onClick={() => setSelectedTeam('blue')} className="bg-[#3b82f6]/10 border border-[#3b82f6]/20 rounded-xl p-4 flex items-center gap-4 cursor-pointer hover:bg-[#3b82f6]/20 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-[#3b82f6]/20 flex items-center justify-center text-[#3b82f6]">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+              </div>
+              <div>
+                <h3 className="text-white font-bold text-sm">Blue Team</h3>
+                <p className="text-[#3b82f6] text-xs font-medium">{blueTeamCount} labs &rarr;</p>
+              </div>
+            </div>
+            <div onClick={() => setSelectedTeam('purple')} className="bg-[#a855f7]/10 border border-[#a855f7]/20 rounded-xl p-4 flex items-center gap-4 cursor-pointer hover:bg-[#a855f7]/20 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-[#a855f7]/20 flex items-center justify-center text-[#a855f7]">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              </div>
+              <div>
+                <h3 className="text-white font-bold text-sm">Purple Team</h3>
+                <p className="text-[#a855f7] text-xs font-medium">{purpleTeamCount} labs &rarr;</p>
+              </div>
+            </div>
+            <div onClick={() => setSelectedTeam('yellow')} className="bg-[#eab308]/10 border border-[#eab308]/20 rounded-xl p-4 flex items-center gap-4 cursor-pointer hover:bg-[#eab308]/20 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-[#eab308]/20 flex items-center justify-center text-[#eab308]">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              </div>
+              <div>
+                <h3 className="text-white font-bold text-sm">Yellow Team</h3>
+                <p className="text-[#eab308] text-xs font-medium">{yellowTeamCount} labs &rarr;</p>
+              </div>
+            </div>
           </div>
-        ))}
-        <div className="bg-dark-900 border border-dark-700 rounded-xl p-3 text-center">
-          <p className="text-lg font-bold text-primary-400">{labs.length}</p>
-          <p className="text-xs text-dark-400">Total Labs</p>
         </div>
-      </div>
+      ) : (
+        <div className="mb-6">
+          <div className="flex items-center gap-4 mb-6">
+            <button onClick={() => setSelectedTeam(null)} className="w-10 h-10 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 hover:bg-blue-500/20 transition-colors">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+              selectedTeam === 'red' ? 'bg-[#ff4d4d]/20 text-[#ff4d4d]' :
+              selectedTeam === 'blue' ? 'bg-[#3b82f6]/20 text-[#3b82f6]' :
+              selectedTeam === 'purple' ? 'bg-[#a855f7]/20 text-[#a855f7]' :
+              'bg-[#eab308]/20 text-[#eab308]'
+            }`}>
+              {selectedTeam === 'red' && <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>}
+              {selectedTeam === 'blue' && <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>}
+              {selectedTeam === 'purple' && <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>}
+              {selectedTeam === 'yellow' && <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>}
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-white capitalize">{selectedTeam} Team</h1>
+              <p className="text-dark-400 text-sm mt-0.5">{filtered.length} labs available</p>
+            </div>
+          </div>
+          <div>
+            <h3 className="text-[10px] uppercase font-bold text-dark-400 tracking-wider mb-3">Certifications for {selectedTeam} Team</h3>
+            <div className="flex gap-3">
+              {selectedTeam === 'blue' && (
+                <>
+                  <button className="px-4 py-1.5 rounded bg-[#3b82f6]/10 border border-[#3b82f6]/30 text-[#3b82f6] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#3b82f6]/20 transition-colors">BCAD <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></button>
+                  <button className="px-4 py-1.5 rounded bg-[#3b82f6]/10 border border-[#3b82f6]/30 text-[#3b82f6] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#3b82f6]/20 transition-colors">THP <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></button>
+                </>
+              )}
+              {selectedTeam === 'red' && (
+                <>
+                  <button className="px-4 py-1.5 rounded bg-[#ff4d4d]/10 border border-[#ff4d4d]/30 text-[#ff4d4d] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#ff4d4d]/20 transition-colors">OSCP <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></button>
+                  <button className="px-4 py-1.5 rounded bg-[#ff4d4d]/10 border border-[#ff4d4d]/30 text-[#ff4d4d] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#ff4d4d]/20 transition-colors">CRTP <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></button>
+                </>
+              )}
+              {selectedTeam === 'purple' && (
+                <button className="px-4 py-1.5 rounded bg-[#a855f7]/10 border border-[#a855f7]/30 text-[#a855f7] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#a855f7]/20 transition-colors">CJE <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></button>
+              )}
+              {selectedTeam === 'yellow' && (
+                <button className="px-4 py-1.5 rounded bg-[#eab308]/10 border border-[#eab308]/30 text-[#eab308] text-xs font-semibold flex items-center gap-1.5 hover:bg-[#eab308]/20 transition-colors">CCTA <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3">
@@ -157,25 +277,38 @@ export default function LabsPage() {
 
       {/* Grid View */}
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+          <div className="col-span-full">
+            <h2 className="text-xl font-bold text-white mb-2">Explore Labs</h2>
+          </div>
           {paginated.map((lab) => (
-            <div key={lab.id} className="bg-dark-900 border border-dark-700 rounded-xl p-5 hover:border-primary-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/5 group">
-              <div className="flex items-start justify-between mb-3">
-                <div className="w-8 h-8 rounded-lg bg-dark-800 flex items-center justify-center group-hover:bg-primary-600/20 transition-colors">
-                  <svg className="w-4 h-4 text-dark-400 group-hover:text-primary-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={getCatIcon(lab.category)} />
-                  </svg>
+            <div key={lab.id} className="bg-[#15191e] border border-[#232931] rounded-2xl p-5 hover:border-[#384250] transition-all duration-300 shadow-xl group flex flex-col h-full cursor-pointer relative overflow-hidden">
+              <div className="flex justify-between items-start w-full">
+                {/* Animal Avatar using Dicebear Bottts with distinct animal-like seeds */}
+                <div className="w-16 h-16 rounded-full bg-[#1e2329] p-1 border-2 border-primary-500/30 overflow-hidden shadow-lg shadow-primary-500/10">
+                  <img src={`https://api.dicebear.com/7.x/bottts/svg?seed=${lab.title}&colors=cyan,blue,red,yellow,green&primaryColorLevel=600`} alt={lab.title} className="w-full h-full object-cover scale-110" />
                 </div>
-                <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium border ${getDiffColor(lab.difficulty)}`}>
-                  {lab.difficulty}
-                </span>
+                
+                {/* Badges */}
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded bg-dark-800/80 border border-dark-600 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                  </div>
+                  <span className={`text-[10px] font-bold px-2 py-1 rounded border uppercase tracking-wider ${getDiffColor(lab.difficulty)}`}>
+                    {lab.difficulty === 'beginner' ? 'easy' : lab.difficulty === 'intermediate' ? 'medium' : lab.difficulty}
+                  </span>
+                  <div className="w-7 h-7 rounded bg-dark-800/80 border border-dark-600 flex items-center justify-center text-gray-400 hover:text-white transition-colors">
+                    <svg className="w-3 h-3 translate-x-px" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-sm font-semibold text-white mb-1 group-hover:text-primary-100 transition-colors">{lab.title}</h3>
-              <p className="text-xs text-dark-400 mb-3 line-clamp-2">{lab.description}</p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs px-2 py-0.5 rounded-full bg-dark-800 text-dark-300">
-                  {lab.category}
-                </span>
+              
+              <div className="mt-5 flex-1">
+                <h3 className="text-white font-bold text-base leading-tight mb-2 group-hover:text-primary-300 transition-colors">{lab.title}</h3>
+                <div className="flex items-start gap-2 mt-3">
+                  <span className="text-[#e0a614] font-bold text-xs mt-0.5">&rsaquo;</span>
+                  <p className="text-[#8a94a6] text-xs leading-relaxed line-clamp-3">{lab.description}</p>
+                </div>
               </div>
             </div>
           ))}
@@ -246,6 +379,55 @@ export default function LabsPage() {
             >
               Next
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Add Lab Modal */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="bg-dark-900 border border-dark-700 rounded-xl p-6 w-full max-w-md shadow-2xl">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-bold text-white">Add New Lab</h2>
+              <button onClick={() => setIsAddModalOpen(false)} className="text-dark-400 hover:text-white">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <form onSubmit={handleAddLab} className="space-y-4">
+              <div>
+                <label className="block text-xs font-medium text-dark-400 mb-1">Title</label>
+                <input required type="text" value={newLab.title} onChange={e => setNewLab({...newLab, title: e.target.value})} className="w-full bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-dark-400 mb-1">Category</label>
+                <input required type="text" value={newLab.category} onChange={e => setNewLab({...newLab, category: e.target.value})} className="w-full bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500 outline-none" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-dark-400 mb-1">Difficulty</label>
+                  <select value={newLab.difficulty} onChange={e => setNewLab({...newLab, difficulty: e.target.value})} className="w-full bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500 outline-none">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                    <option value="expert">Expert</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-dark-400 mb-1">Est. Time (mins)</label>
+                  <input required type="number" min="1" value={newLab.estimated_time} onChange={e => setNewLab({...newLab, estimated_time: parseInt(e.target.value) || 60})} className="w-full bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500 outline-none" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-dark-400 mb-1">Description</label>
+                <textarea required rows={3} value={newLab.description} onChange={e => setNewLab({...newLab, description: e.target.value})} className="w-full bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500 outline-none"></textarea>
+              </div>
+              <div className="flex justify-end gap-3 mt-6">
+                <button type="button" onClick={() => setIsAddModalOpen(false)} className="px-4 py-2 text-sm text-dark-300 hover:text-white transition-colors">Cancel</button>
+                <button type="submit" className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm hover:bg-primary-500 transition-colors">Create Lab</button>
+              </div>
+            </form>
           </div>
         </div>
       )}

@@ -19,13 +19,13 @@ async def lifespan(app: FastAPI):
         if not existing:
             print("[RiskView360] No data found. Auto-seeding database...")
             result = generate_all(db)
-            print(f"[RiskView360] Seeded: {result['users']} users, {result['labs']} labs, {result['results']} results, {result['history_months']} months history, score={result['overall_score']}, risk={result['risk_level']}")
+            print(f"[RiskView360] Seeded: {result['users']} employees, {result['labs']} labs, {result['results']} results, {result['history_months']} months history, score={result['overall_score']}, risk={result['risk_level']}")
         else:
             from app.models import User, Lab, UserResult
             user_count = db.query(User).count()
             lab_count = db.query(Lab).count()
             result_count = db.query(UserResult).count()
-            print(f"[RiskView360] Database already populated: {user_count} users, {lab_count} labs, {result_count} results")
+            print(f"[RiskView360] Database populated: {user_count} employees, {lab_count} labs, {result_count} results")
     except Exception as e:
         print(f"[RiskView360] Seeding check failed: {e}")
     finally:
@@ -37,7 +37,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description="RiskView360 - Organizational Security Posture Dashboard",
+    description="RiskView360 - Enterprise Security Posture Intelligence Platform",
     lifespan=lifespan,
 )
 

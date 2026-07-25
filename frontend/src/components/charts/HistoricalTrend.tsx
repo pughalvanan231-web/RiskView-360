@@ -5,7 +5,7 @@ interface HistoricalTrendProps {
   history: HistoryEntry[];
 }
 
-export default function HistoricalTrend({ history }: HistoricalTrendProps) {
+export default function HistoricalTrend({ history = [] }: HistoricalTrendProps) {
   const data = history.map(h => ({
     date: new Date(h.date).toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
     score: h.score,

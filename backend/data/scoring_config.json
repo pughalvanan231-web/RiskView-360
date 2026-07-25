@@ -1,39 +1,50 @@
 {
-  "weights": {
-    "attack_coverage": 0.35,
-    "nist_maturity": 0.30,
-    "lab_completion": 0.20,
-    "score_average": 0.15
-  },
-  "risk_thresholds": {
-    "critical": 40,
-    "high": 60,
-    "medium": 75,
-    "good": 90,
-    "excellent": 100
-  },
-  "attack_tactic_weights": {
-    "initial-access": 1.2,
-    "execution": 1.0,
-    "persistence": 1.1,
-    "privilege-escalation": 1.3,
-    "defense-evasion": 1.1,
-    "credential-access": 1.3,
-    "discovery": 0.9,
-    "lateral-movement": 1.2,
-    "collection": 1.0,
-    "command-and-control": 1.1,
-    "exfiltration": 1.2,
-    "impact": 1.3,
-    "reconnaissance": 0.8,
-    "resource-development": 0.7
-  },
-  "nist_function_weights": {
-    "GOVERN": 1.0,
-    "IDENTIFY": 1.0,
-    "PROTECT": 1.1,
-    "DETECT": 1.2,
-    "RESPOND": 1.1,
-    "RECOVER": 1.0
-  }
+    "weights": {
+        "attack_coverage": 0.35,
+        "nist_maturity": 0.30,
+        "lab_completion": 0.20,
+        "score_average": 0.15
+    },
+    "risk_thresholds": {
+        "critical": 40,
+        "high": 60,
+        "medium": 75,
+        "good": 90,
+        "excellent": 100
+    },
+    "attack_tactic_weights": {
+        "reconnaissance": 0.8,
+        "resource-development": 0.7,
+        "initial-access": 1.2,
+        "execution": 1.1,
+        "persistence": 1.1,
+        "privilege-escalation": 1.3,
+        "defense-evasion": 1.0,
+        "credential-access": 1.3,
+        "discovery": 0.9,
+        "lateral-movement": 1.1,
+        "collection": 1.0,
+        "command-and-control": 1.1,
+        "exfiltration": 1.2,
+        "impact": 1.3
+    },
+    "nist_function_weights": {
+        "GOVERN": 1.0,
+        "IDENTIFY": 1.0,
+        "PROTECT": 1.1,
+        "DETECT": 1.2,
+        "RESPOND": 1.1,
+        "RECOVER": 1.0
+    },
+    "forecast": {
+        "months_ahead": 3,
+        "confidence_base": 0.85,
+        "growth_factor": 1.5
+    },
+    "alert_thresholds": {
+        "coverage_critical": 40,
+        "coverage_warning": 60,
+        "score_drop": 5,
+        "completion_low": 50
+    }
 }

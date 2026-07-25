@@ -1,8 +1,8 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Lab, MitreMapping
-from app.schemas.dashboard import LabResponse
+from app.schemas.dashboard import LabResponse, LabBase
 
 router = APIRouter(prefix="/labs", tags=["labs"])
 
@@ -53,3 +53,29 @@ def get_lab(lab_id: str, db: Session = Depends(get_db)):
             for m in mappings
         ],
     }
+
+
+@router.post("", response_model=LabResponse, status_code=status.HTTP_201_CREATED)
+def create_lab(
+    lab_in: LabBase,
+    db: Session = Depends(get_db),
+):
+    new_lab = Lab(
+        title=lab_in.title,
+        category=lab_in.category,
+        difficulty=lab_in.difficulty,
+        description=lab_in.description,
+        estimated_time=lab_in.estimated_time
+    )
+    db.add(new_lab)
+    db.commit()
+    db.refresh(new_lab)
+    
+    return LabResponse(
+        id=new_lab.id,
+        title=new_lab.title,
+        category=new_lab.category,
+        difficulty=new_lab.difficulty.value if hasattr(new_lab.difficulty, 'value') else str(new_lab.difficulty),
+        description=new_lab.description or "",
+        created_at=new_lab.created_at.isoformat() if new_lab.created_at else "",
+    )
